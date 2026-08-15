@@ -1,8 +1,32 @@
-# agentic-build-orchestrate-a
+# SECRETAR.IA — Landing Page
 
-Este é um projeto [Next.js](https://nextjs.org) inicializado com [v0](https://v0.app).
+Landing page interativa da Secretária Comercial IA para clínicas.
 
-## Construído com v0
+## Configuração
+
+Copie o arquivo de ambiente e informe o WhatsApp comercial:
+
+```bash
+cp .env.example .env.local
+```
+
+Edite `NEXT_PUBLIC_WHATSAPP_URL` usando o formato:
+
+```text
+https://wa.me/5511999999999
+```
+
+Todos os CTAs reutilizam essa variável e acrescentam a mensagem adequada.
+
+## Stack
+
+- Next.js 16
+- React 19
+- Tailwind CSS 4
+- Lucide React
+- Radix UI
+
+## Projeto vinculado ao v0
 
 Este repositório está vinculado a um projeto [v0](https://v0.app). Você pode continuar o desenvolvimento no link abaixo — inicie novos chats para fazer alterações e o v0 enviará commits diretamente para este repositório. Cada merge na `main` fará deploy automático.
 

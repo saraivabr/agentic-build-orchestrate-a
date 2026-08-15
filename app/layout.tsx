@@ -1,31 +1,32 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, IBM_Plex_Sans } from 'next/font/google'
-import { Courier_Prime } from 'next/font/google'
+import { IBM_Plex_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
-const _courierPrime = Courier_Prime({ weight: ["400", "700"], subsets: ["latin"] });
-const _ibmPlexSans = IBM_Plex_Sans({ weight: ["300", "400", "500", "600"], subsets: ["latin"] });
+const ibmPlexSans = IBM_Plex_Sans({
+  weight: ["300", "400", "500", "600"],
+  subsets: ["latin"],
+  variable: "--font-brand",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: 'Agentic — Agentes de IA Autônomos em Escala',
-  description: 'Implante agentes de IA autônomos que pensam, agem e executam em qualquer fluxo de trabalho. Conecte mais de 200 integrações, rode agentes em paralelo e entregue mais rápido com a plataforma Agentic.',
-  keywords: ['agentes de IA', 'agentes autônomos', 'orquestração de LLM', 'automação com IA', 'plataforma multiagente'],
-  authors: [{ name: 'Agentic' }],
+  title: 'Secretária Comercial IA para Clínicas | WhatsApp até o Agendamento | SECRETAR.IA',
+  description: 'Transforme mais conversas no WhatsApp em consultas agendadas com uma Secretária Comercial IA integrada ao Google Calendar.',
+  keywords: ['secretária IA', 'WhatsApp para clínicas', 'agendamento de consultas', 'Google Calendar', 'atendimento para clínicas'],
+  authors: [{ name: 'SECRETAR.IA' }],
   openGraph: {
-    title: 'Agentic — Agentes de IA Autônomos em Escala',
-    description: 'Implante agentes de IA autônomos que pensam, agem e executam em qualquer fluxo de trabalho.',
+    title: 'SECRETAR.IA — Do WhatsApp à consulta agendada',
+    description: 'Atendimento, condução, follow-up e agendamento para clínicas em uma única operação.',
     type: 'website',
-    url: 'https://agentic.ai',
-    siteName: 'Agentic',
+    url: 'https://secretar.ia.br',
+    siteName: 'SECRETAR.IA',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Agentic — Agentes de IA Autônomos em Escala',
-    description: 'Implante agentes de IA autônomos que pensam, agem e executam em qualquer fluxo de trabalho.',
+    title: 'SECRETAR.IA — Mais consultas agendadas',
+    description: 'Transforme mais conversas no WhatsApp em oportunidades de consulta agendada.',
   },
   icons: {
     icon: [
@@ -53,7 +54,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className={`font-sans antialiased`}>
+      <body className={`${ibmPlexSans.variable} font-sans antialiased`}>
         {children}
         <Analytics />
       </body>

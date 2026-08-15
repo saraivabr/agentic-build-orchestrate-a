@@ -7,6 +7,7 @@ import {
   Sparkles, UserRound, X, Zap,
 } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
+import Image from "next/image"
 import { RevealText } from "@/components/reveal-text"
 
 const WHATSAPP_BASE = process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://wa.me/"
@@ -207,7 +208,7 @@ function Hero() {
   return (
     <section id="inicio" className="relative overflow-hidden border-b border-ink/8 bg-cream">
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-45" />
-      <div className="relative mx-auto grid min-h-[calc(100svh-105px)] max-w-[1440px] items-center gap-14 px-5 py-20 md:px-10 lg:grid-cols-[1.04fr_.96fr] lg:py-16">
+      <div className="relative mx-auto grid min-h-[calc(100svh-105px)] max-w-[1440px] items-center gap-14 px-5 py-16 md:px-10 lg:grid-cols-[.92fr_1.08fr] lg:py-12">
         <div className="max-w-[760px]">
           <Reveal><div className="mb-7 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/60 px-3 py-2 text-[10px] font-semibold uppercase tracking-[.13em] text-ink/55 backdrop-blur"><span className="flex size-5 items-center justify-center rounded-full bg-signal"><Zap className="size-3" /></span>WhatsApp → conversa → consulta</div></Reveal>
           <h1 className="max-w-[760px] text-[clamp(3.25rem,7.4vw,7.3rem)] font-light leading-[.9] tracking-[-.07em] text-ink">
@@ -226,7 +227,30 @@ function Hero() {
             <span className="inline-flex items-center gap-2"><ShieldCheck className="size-3.5 text-emerald" />Implantação completa</span>
           </Reveal>
         </div>
-        <Reveal delay={350} className="pb-12 lg:pb-0"><HeroPhone /></Reveal>
+        <Reveal delay={350} className="relative pb-12 lg:pb-0">
+          <div className="relative min-h-[580px] overflow-hidden rounded-[34px] border border-ink/10 bg-emerald shadow-[0_40px_100px_rgba(25,34,31,.16)] sm:min-h-[680px]">
+            <Image
+              src="/images/secretar-hero-v2.webp"
+              alt="Paciente usando o WhatsApp na recepção de uma clínica"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 52vw"
+              className="object-cover object-[64%_center] transition-transform duration-[1800ms] hover:scale-[1.025]"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(13,91,70,.9)_100%)]" />
+            <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/20 bg-white/85 px-3 py-2 text-[10px] font-semibold uppercase tracking-[.12em] text-ink backdrop-blur-xl">
+              <span className="size-2 animate-pulse rounded-full bg-signal shadow-[0_0_0_4px_rgba(184,255,98,.22)]" />
+              Jornada acontecendo agora
+            </div>
+            <div className="absolute bottom-5 right-5 max-w-[245px] rounded-2xl border border-white/15 bg-ink/75 p-4 text-white backdrop-blur-xl">
+              <div className="text-[9px] font-semibold uppercase tracking-[.16em] text-signal">O resultado visual</div>
+              <p className="mt-2 text-sm font-light leading-snug">O paciente não vê tecnologia. Vê o próximo passo ficando fácil.</p>
+            </div>
+          </div>
+          <div className="relative -mt-24 mx-3 sm:-mt-36 sm:mr-auto sm:w-[78%] lg:absolute lg:-bottom-12 lg:-left-14 lg:mt-0 lg:w-[72%]">
+            <div className="origin-bottom-left scale-[.86] sm:scale-90 lg:scale-[.78]"><HeroPhone /></div>
+          </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -396,17 +420,37 @@ function XRaySection() {
   ] as const
   return (
     <section id="raio-x" className="bg-cream px-5 py-24 md:px-10 md:py-32">
-      <div className="mx-auto grid max-w-[1240px] gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
-        <div>
+      <div className="mx-auto max-w-[1240px]">
+        <div className="grid gap-10 lg:grid-cols-[.95fr_1.05fr] lg:items-end lg:gap-20">
+          <div>
           <Eyebrow>Diagnosticar antes de automatizar</Eyebrow>
           <RevealText className="text-4xl font-light leading-[1.02] tracking-[-.055em] text-ink sm:text-5xl md:text-6xl">{"Veja sua clínica pelos olhos de quem está tentando agendar."}</RevealText>
-          <Reveal className="mt-7"><p className="max-w-xl text-base leading-relaxed text-ink/52">A Leona percorre uma jornada real pelo WhatsApp como potencial paciente. Ela não mede simpatia: encontra o ponto exato em que a intenção perdeu força.</p></Reveal>
-          <div className="mt-9 space-y-4">{bullets.map(([Icon, title, description], index) => (
-            <Reveal key={title} delay={index * 80} className="flex gap-4"><span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl border border-ink/8 bg-white"><Icon className="size-4 text-emerald" /></span><div><h3 className="text-sm font-semibold">{title}</h3><p className="mt-1 text-sm text-ink/45">{description}</p></div></Reveal>
-          ))}</div>
-          <Reveal className="mt-9"><ArrowButton href={whatsappLink(XRAY_MESSAGE)}>Quero analisar meu atendimento</ArrowButton></Reveal>
+          </div>
+          <div>
+            <Reveal><p className="max-w-xl text-base leading-relaxed text-ink/52">A Leona percorre uma jornada real pelo WhatsApp como potencial paciente. Ela não mede simpatia: encontra o ponto exato em que a intenção perdeu força.</p></Reveal>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2">{bullets.map(([Icon, title, description], index) => (
+              <Reveal key={title} delay={index * 80} className="flex gap-3"><span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl border border-ink/8 bg-white"><Icon className="size-4 text-emerald" /></span><div><h3 className="text-sm font-semibold">{title}</h3><p className="mt-1 text-xs leading-relaxed text-ink/45">{description}</p></div></Reveal>
+            ))}</div>
+          </div>
         </div>
-        <Reveal delay={150}><XRayDemo /></Reveal>
+        <div className="mt-14 grid gap-5 lg:grid-cols-[.78fr_1.22fr]">
+          <Reveal className="relative min-h-[460px] overflow-hidden rounded-[28px] bg-emerald lg:min-h-[570px]">
+            <Image
+              src="/images/secretar-audit-v2.webp"
+              alt="Representação visual da Leona analisando uma conversa até o calendário"
+              fill
+              sizes="(max-width: 1024px) 100vw, 38vw"
+              className="object-cover object-center transition-transform duration-[1600ms] hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(13,50,41,.92)_100%)]" />
+            <div className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-9">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/15 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[.14em] backdrop-blur"><span className="size-1.5 rounded-full bg-signal" />Intenção detectada</div>
+              <h3 className="max-w-md text-3xl font-light leading-[1.02] tracking-[-.045em]">A conversa deixa rastros. A Leona encontra o ponto decisivo.</h3>
+            </div>
+          </Reveal>
+          <Reveal delay={150}><XRayDemo /></Reveal>
+        </div>
+        <Reveal className="mt-9 flex justify-center"><ArrowButton href={whatsappLink(XRAY_MESSAGE)}>Quero analisar meu atendimento</ArrowButton></Reveal>
       </div>
     </section>
   )
@@ -513,6 +557,50 @@ function CalendarSection() {
           <div className="mt-8 grid gap-3 sm:grid-cols-2">{["Consultar horários", "Apresentar opções", "Criar agendamentos", "Reagendar e cancelar", "Confirmar compromissos", "Encaminhar para humano"].map((item, index) => <Reveal key={item} delay={index * 60} className="flex items-center gap-2 text-sm text-white/70"><span className="grid size-6 place-items-center rounded-full bg-signal text-ink"><Check className="size-3" /></span>{item}</Reveal>)}</div>
         </div>
         <Reveal delay={150}><CalendarDemo /></Reveal>
+      </div>
+    </section>
+  )
+}
+
+function HumanSection() {
+  return (
+    <section className="bg-white px-5 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-[1240px]">
+        <div className="relative min-h-[650px] overflow-hidden rounded-[34px] bg-ink lg:min-h-[720px]">
+          <Image
+            src="/images/secretar-team-v2.webp"
+            alt="Recepcionista de clínica trabalhando enquanto a equipe cuida do relacionamento com o paciente"
+            fill
+            sizes="(max-width: 1280px) 100vw, 1240px"
+            className="object-cover object-[52%_center] transition-transform duration-[1800ms] hover:scale-[1.02]"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(25,34,31,.94)_0%,rgba(25,34,31,.70)_36%,transparent_72%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-2/3 bg-[linear-gradient(0deg,rgba(25,34,31,.78),transparent)] lg:hidden" />
+
+          <div className="relative flex min-h-[650px] max-w-[610px] flex-col justify-between p-7 text-white sm:p-10 lg:min-h-[720px] lg:p-14">
+            <div>
+              <Eyebrow dark>IA + equipe, no ponto certo</Eyebrow>
+              <RevealText className="text-4xl font-light leading-[1.01] tracking-[-.055em] sm:text-5xl md:text-6xl">{"Não é sobre substituir sua recepcionista."}</RevealText>
+              <Reveal className="mt-7"><p className="max-w-lg text-base leading-relaxed text-white/60">A IA assume repetição, velocidade e consistência. Sua equipe preserva decisão, sensibilidade, conhecimento profissional e relacionamento.</p></Reveal>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Reveal className="rounded-2xl border border-white/15 bg-ink/55 p-5 backdrop-blur-xl">
+                <div className="mb-4 flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[.15em] text-signal"><Bot className="size-4" />Secretária IA</div>
+                <p className="text-sm leading-relaxed text-white/68">Primeira camada, informações autorizadas, retomadas e agenda.</p>
+              </Reveal>
+              <Reveal delay={100} className="rounded-2xl border border-white/15 bg-ink/55 p-5 backdrop-blur-xl">
+                <div className="mb-4 flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[.15em] text-signal"><UserRound className="size-4" />Equipe humana</div>
+                <p className="text-sm leading-relaxed text-white/68">Exceções, decisões, cuidado profissional e vínculo pessoal.</p>
+              </Reveal>
+            </div>
+          </div>
+
+          <div className="absolute right-6 top-6 hidden items-center gap-3 rounded-full border border-white/20 bg-white/82 px-4 py-2 text-[10px] font-semibold uppercase tracking-[.12em] text-ink backdrop-blur-xl sm:flex">
+            <span className="grid size-6 place-items-center rounded-full bg-signal"><Check className="size-3.5" /></span>
+            Humano onde gera mais valor
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -648,6 +736,7 @@ export function SecretarLanding() {
         <ProductSection />
         <BeforeAfter />
         <CalendarSection />
+        <HumanSection />
         <ImplementationSection />
         <PricingSection />
         <FAQ />
